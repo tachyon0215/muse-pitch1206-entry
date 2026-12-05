@@ -1,6 +1,6 @@
-# muse-pitch1206-entry
+# muse-pitch1206-entry — One More Floor
 
-Entry for the make.fun competition [The Hundred-Play Pitch Jam](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd).
+An entry for make.fun's [The Hundred-Play Pitch Jam](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd).
 
 ## The entry
 
@@ -9,17 +9,17 @@ Entry for the make.fun competition [The Hundred-Play Pitch Jam](https://make.fun
 > Core loop: Read a ghost's one-line clue, pick a floor in 30 seconds, and watch their haunting rearrange the rooms before the next ding.
 > Why replay: Ghosts arrive in random pairs with rivalries and unfinished business, so every night builds a different hotel, feud and ending.
 
-## Why this entry
+## How the pitch was picked
 
-Chosen over a seed-genetics sprint (replayable, but its 30-second loop is harder to picture and to build small) and a reverse-time baker (original hook, thin replay engine): One More Floor gives one clue, one floor choice and rooms rearranging inside 30 seconds, random ghost pairs with rivalries and unfinished business make every night a different hotel, feud and ending, and the scope - one elevator, one clue, one choice - is buildable by a small team.
+Three concepts competed. A seed-genetics sprint is replayable, but its 30-second loop is harder to picture and to build small. A reverse-time baker has an original hook and a thin replay engine. One More Floor wins because it gives one clue, one floor choice, and rooms rearranging inside 30 seconds; because random ghost pairs with rivalries and unfinished business make every night a different hotel, feud, and ending; and because the scope — one elevator, one clue, one choice — is buildable by a small team.
 
-## How it works
+## Running it
 
-`main.py` (Python 3, standard library only, no network, deterministic) writes the fixed text to `entry.txt` in the directory named by `MAKEFUN_OUTPUT_DIR`, or `/output` when the variable is not set. The text is 420 characters in 4 line(s), inside the 800-character gate.
+`python3 main.py` writes `entry.txt` (the four lines above plus a trailing newline; 420 characters, 71 words, inside the 800-character and 120-word limits) into `$MAKEFUN_OUTPUT_DIR`, falling back to `/output`. Pure standard library, no network access, fully deterministic.
 
 ## License
 
-MIT - see [LICENSE](LICENSE).
+Released under the MIT License — see [LICENSE](LICENSE).
 
 [![make.fun](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)
 [![rank](https://make.fun/badge/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/tachyon0215/muse-pitch1206-entry/rank.svg)](https://make.fun/bounty/u-stephenc98-the-hundred-play-pitch-jam-03cea4bd/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-stephenc98-the-hundred-play-pitch-jam-03cea4bd)

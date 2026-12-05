@@ -1,40 +1,60 @@
 #!/usr/bin/env python3
-"""Write the entry text to entry.txt.
+"""Four-line game pitch for make.fun's Hundred-Play Pitch Jam.
 
-Entry for make.fun's "The Hundred-Play Pitch Jam": Chosen over a seed-genetics sprint (replayable, but its 30-second loop is harder to picture and to build small) and a reverse-time baker (original hook, thin replay engine): One More Floor gives one clue, one floor choice and rooms rearranging inside 30 seconds, random ghost pairs with rivalries and unfinished business make every night a different hotel, feud and ending, and the scope - one elevator, one clue, one choice - is buildable by a small team.
-Deterministic: a fixed text, no network, no randomness, no clock.
+The concept is "One More Floor": you play the night elevator of a
+haunted hotel. Two competing pitches were dropped -- a seed-genetics
+sprinter whose half-minute loop is hard to visualise and fiddly to
+prototype, and a backwards-in-time bakery with a charming hook but a
+thin reason to replay. The elevator wins on three counts: its loop
+(clue, one floor choice, rearranging rooms) fits inside thirty
+seconds, its randomly paired ghosts manufacture a fresh feud and
+ending every night, and its scope is small enough for a tiny team to
+actually ship.
+
+Output is a constant four lines: no clock, no network, no dice rolls.
 """
+
 import os
 from pathlib import Path
 
-TEXT_BODY = "Name: One More Floor\nHook: You are the night elevator in a haunted hotel, deciding which ghost rides - and every passenger changes the building.\nCore loop: Read a ghost's one-line clue, pick a floor in 30 seconds, and watch their haunting rearrange the rooms before the next ding.\nWhy replay: Ghosts arrive in random pairs with rivalries and unfinished business, so every night builds a different hotel, feud and ending."
-TEXT = TEXT_BODY + "\n"
-MAX_CHARS = 800
-LINES = 4
+PITCH_LINES = (
+    "Name: One More Floor",
+    "Hook: You are the night elevator in a haunted hotel, deciding which ghost rides - and every passenger changes the building.",
+    "Core loop: Read a ghost's one-line clue, pick a floor in 30 seconds, and watch their haunting rearrange the rooms before the next ding.",
+    "Why replay: Ghosts arrive in random pairs with rivalries and unfinished business, so every night builds a different hotel, feud and ending.",
+)
+
+WORD_CAP = 120
+CHAR_CAP = 800
+EXPECTED_LABELS = ("Name:", "Hook:", "Core loop:", "Why replay:")
 
 
-def validate(text: str) -> None:
-    body = text[:-1] if text.endswith("\n") else text
-    if not (1 <= len(body) <= MAX_CHARS):
-        raise ValueError("entry length out of range")
-    if not body.strip():
-        raise ValueError("entry must not be only whitespace")
-    if len(body.split("\n")) != LINES:
-        raise ValueError("entry line count out of range")
+def audit(lines):
+    """Check the jam's format rules before anything is written."""
+    if len(lines) != len(EXPECTED_LABELS):
+        raise ValueError("the pitch needs exactly four lines")
+    for label, line in zip(EXPECTED_LABELS, lines):
+        if not line.startswith(label):
+            raise ValueError("each line must open with its label: " + label)
+    joined = "\n".join(lines)
+    if len(joined.split()) > WORD_CAP:
+        raise ValueError("the pitch runs over the word cap")
+    if len(joined) > CHAR_CAP:
+        raise ValueError("the pitch runs over the character cap")
+    return joined
 
-    if len(body.split()) > 120:
-        raise ValueError("pitch must be at most 120 words")
-    for prefix, line in zip(("Name:", "Hook:", "Core loop:", "Why replay:"), body.split("\n")):
-        if not line.startswith(prefix):
-            raise ValueError("pitch lines must be Name / Hook / Core loop / Why replay")
+
+def write_out(text):
+    """Write the audited pitch, plus a trailing newline, to entry.txt."""
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_bytes((text + "\n").encode("utf-8"))
 
 
-def main() -> None:
-    validate(TEXT)
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_bytes(TEXT.encode("utf-8"))
+def start():
+    # Audit first: a malformed pitch must never reach the output file.
+    write_out(audit(PITCH_LINES))
 
 
 if __name__ == "__main__":
-    main()
+    start()
